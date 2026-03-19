@@ -1,15 +1,16 @@
 import tkinter as tk
 from tkinter import messagebox
 from openai import OpenAI
+import os
 
 #正しいkeyを指定する
-client = OpenAI(api_key="sk-xxxxx")
+client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
 
 def correct_text():
     input_text = text_input.get("1.0", tk.END).strip()
 
     if not input_text:
-        messagebox.showwarning("警告", "テキストを入力してください")
+        #messagebox.showwarning("警告", "テキストを入力してください")
         return
 
     try:
@@ -29,13 +30,13 @@ def copy_to_clipboard():
     output_text_content = output_text.get("1.0", tk.END).strip()
 
     if not output_text_content:
-        messagebox.showwarning("警告", "コピーするテキストがありません")
+        #messagebox.showwarning("警告", "コピーするテキストがありません")
         return
 
     root.clipboard_clear()
     root.clipboard_append(output_text_content)
     root.update()  # クリップボードを更新
-    messagebox.showinfo("情報", "テキストをコピーしました")
+    #messagebox.showinfo("情報", "テキストをコピーしました")
 
 # GUI
 root = tk.Tk()
