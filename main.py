@@ -1,10 +1,10 @@
 import tkinter as tk
 from tkinter import messagebox
-from llmCntroller import TextCorrectionController
+from llmControllerLanGraph import TextCorrectionControllerLanGraph
 import json
 
-# コントローラーを初期化
-controller = TextCorrectionController()
+# LangGraphコントローラーを初期化
+controller = TextCorrectionControllerLanGraph()
 
 def correct_text():
     input_text = text_input.get("1.0", tk.END).strip()
@@ -32,6 +32,7 @@ def correct_text():
             changes_text.insert(tk.END, changes_content)
 
     except Exception as e:
+        print(f"Error: {e}")
         messagebox.showerror("エラー", str(e))
 
 # コピー機能を追加する関数
