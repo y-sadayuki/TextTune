@@ -1,11 +1,10 @@
 import tkinter as tk
 from tkinter import messagebox
-from openai import OpenAI
-import os
+from llmCntroller import TextCorrectionController
 import json
 
-#正しいkeyを指定する
-client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
+# コントローラーを初期化
+controller = TextCorrectionController()
 
 def correct_text():
     input_text = text_input.get("1.0", tk.END).strip()
@@ -13,32 +12,9 @@ def correct_text():
     if not input_text:
         return
 
-   # prompt.mdを読み込む
-    user_prompt = ""
-    with open("prompt.md", "r", encoding="utf-8") as f:
-        user_prompt = f.read()
-    
-    # テキストを追加
-    user_prompt += f"\n\n{input_text}"
-
     try:
-        response = client.chat.completions.create(
-            model="gpt-4o",
-            response_format={"type": "json_object"},
-            messages=[
-                {
-                    "role": "system",
-                    "content": "あなたは日本語校正の専門家です。JSON形式でのみ応答してください。"
-                },
-                {
-                    "role": "user",
-                    "content": user_prompt
-                }
-            ]
-        )
-
-        # JSON応答をパース
-        result = json.loads(response.choices[0].message.content)
+        # テキスト校正処理をコントローラーに委譲
+        result = controller.correct_text(input_text)
         
         # 出力テキストボックスをクリア
         output_text.delete("1.0", tk.END)
