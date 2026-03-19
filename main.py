@@ -13,7 +13,7 @@ def correct_text():
     if not input_text:
         return
 
-    # prompt.mdを読み込む
+   # prompt.mdを読み込む
     user_prompt = ""
     with open("prompt.md", "r", encoding="utf-8") as f:
         user_prompt = f.read()
